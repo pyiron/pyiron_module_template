@@ -18,7 +18,11 @@ replace_and_log() {
       "$from" "$to" "$file" "$count"
   fi
 
-  sed -i "s/${from}/${to}/g" "$file"
+  if [[ "$(uname)" == "Darwin" ]]; then
+    sed -i '' "s/${from}/${to}/g" "$file"
+  else
+    sed -i "s/${from}/${to}/g" "$file"
+  fi
 }
 
 for file in .binder/postBuild \
